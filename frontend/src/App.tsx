@@ -104,9 +104,7 @@ export default function App() {
           for specialty food brands at the ~$25M revenue scale.
         </p>
         <p>
-          Built by <a href="https://lailarallc.com">Lailara LLC</a> —
-          data hygiene and analytics consulting for specialty food brands
-          scaling into national retail.
+          Built by <a href="https://lailarallc.com">Lailara LLC</a>: data hygiene and process hygiene.
         </p>
       </div>
     </div>

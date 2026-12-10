@@ -290,7 +290,7 @@ function ComparisonTable({ before, after }: ComparisonTableProps) {
       afterVal: formatDollars(after.total_working_capital),
       afterNum: after.total_working_capital,
       delta: after.total_working_capital - before.total_working_capital,
-      formatDelta: (n) => (n === 0 ? 'n/a' : formatDollars(n)),
+      formatDelta: formatDollars,
       isMonetary: true,
       invertDelta: true,
       neutralDelta: false,
@@ -343,7 +343,7 @@ function ComparisonTable({ before, after }: ComparisonTableProps) {
 
           const deltaStr =
             row.delta === 0
-              ? 'n/a'
+              ? (row.isMonetary ? formatDollars(0) : '0')
               : `${row.delta > 0 ? '+' : ''}${row.formatDelta(row.delta)}`;
 
           const beforeClass = row.isMonetary

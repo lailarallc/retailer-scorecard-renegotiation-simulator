@@ -94,7 +94,7 @@ export default function RedeploymentView({
       <h2 className="redeployment-title">If you walked away</h2>
       <p className="redeployment-subtitle">
         Resources freed by dropping {walkedAwayNames}. Drag absorption sliders to
-        model how much of that freed capacity each remaining partner can absorb —
+        model how much of that freed capacity each remaining partner can absorb,
         and whether redeployment improves or worsens the portfolio.
       </p>
 
@@ -189,7 +189,7 @@ export default function RedeploymentView({
                 Total absorption: {formatPercent(totalPct / 100, 0)}
                 {totalPct > 100 && (
                   <span className="absorption-total-note">
-                    {' '}— models growth beyond redistribution
+                    {' '}(models growth beyond redistribution)
                   </span>
                 )}
               </div>

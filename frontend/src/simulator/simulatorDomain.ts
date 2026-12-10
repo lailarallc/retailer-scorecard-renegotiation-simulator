@@ -112,7 +112,7 @@ export function computeCompoundBreakEven(
     return {
       achievable: true,
       steps: [],
-      explanation: 'Already profitable — no changes needed.',
+      explanation: 'Already profitable. No changes needed.',
     };
   }
 

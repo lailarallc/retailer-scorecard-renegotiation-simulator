@@ -94,7 +94,7 @@ export default function RedeploymentView({
       <h2 className="redeployment-title">If you walked away</h2>
       <p className="redeployment-subtitle">
         Resources freed by dropping {walkedAwayNames}. Drag absorption sliders to
-        model how much of that freed capacity each remaining partner can absorb —
+        model how much of that freed capacity each remaining partner can absorb,
         and whether redeployment improves or worsens the portfolio.
       </p>
 
@@ -189,7 +189,7 @@ export default function RedeploymentView({
                 Total absorption: {formatPercent(totalPct / 100, 0)}
                 {totalPct > 100 && (
                   <span className="absorption-total-note">
-                    {' '}— models growth beyond redistribution
+                    {' '}(models growth beyond redistribution)
                   </span>
                 )}
               </div>
@@ -246,7 +246,7 @@ interface ComparisonTableProps {
   after: PortfolioSummary;
 }
 
-function ComparisonTable({ before, after }: ComparisonTableProps) {
+export function ComparisonTable({ before, after }: ComparisonTableProps) {
   const rows: Array<{
     label: string;
     beforeVal: string;
@@ -290,7 +290,7 @@ function ComparisonTable({ before, after }: ComparisonTableProps) {
       afterVal: formatDollars(after.total_working_capital),
       afterNum: after.total_working_capital,
       delta: after.total_working_capital - before.total_working_capital,
-      formatDelta: (n) => (n === 0 ? '—' : formatDollars(n)),
+      formatDelta: formatDollars,
       isMonetary: true,
       invertDelta: true,
       neutralDelta: false,
@@ -302,7 +302,7 @@ function ComparisonTable({ before, after }: ComparisonTableProps) {
       afterVal: String(after.retailer_count),
       afterNum: after.retailer_count,
       delta: after.retailer_count - before.retailer_count,
-      formatDelta: (n) => (n >= 0 ? `+${n}` : String(n)),
+      formatDelta: (n) => String(n),
       isMonetary: false,
       invertDelta: false,
       neutralDelta: true,
@@ -343,7 +343,7 @@ function ComparisonTable({ before, after }: ComparisonTableProps) {
 
           const deltaStr =
             row.delta === 0
-              ? '—'
+              ? (row.isMonetary ? formatDollars(0) : '0')
               : `${row.delta > 0 ? '+' : ''}${row.formatDelta(row.delta)}`;
 
           const beforeClass = row.isMonetary

@@ -19,13 +19,13 @@ export default function EntryView({ onExplore, onMethodology }: Props) {
         </h1>
         <p className="entry-framing">
           Rank Cinderhaven's retail partners by gross revenue, then by true
-          all-in contribution — after deductions, trade spend, working-capital
+          all-in contribution, after deductions, trade spend, working-capital
           drag, compliance labor, swell, and logistics are attributed to each
           account. The lists don't match. One major retailer runs net-negative.
         </p>
         <p className="entry-framing">
           Drag the levers of a real renegotiation to find the terms that flip
-          the account positive — or the number that justifies walking away.
+          the account positive, or the number that justifies walking away.
         </p>
       </div>
 
@@ -40,7 +40,7 @@ export default function EntryView({ onExplore, onMethodology }: Props) {
 
       <div className="entry-meta">
         <p>
-          Built on synthetic Cinderhaven data — a ~$25M specialty food brand, of
+          Built on synthetic Cinderhaven data: a ~$25M specialty food brand, of
           which $17.2M is the retail portfolio modeled here across 6 retail
           relationships. All cost-layer rates calibrated against CPG industry
           benchmarks for specialty food brands at that scale.

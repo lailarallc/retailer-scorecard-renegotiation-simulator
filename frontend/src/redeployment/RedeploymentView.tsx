@@ -246,7 +246,7 @@ interface ComparisonTableProps {
   after: PortfolioSummary;
 }
 
-function ComparisonTable({ before, after }: ComparisonTableProps) {
+export function ComparisonTable({ before, after }: ComparisonTableProps) {
   const rows: Array<{
     label: string;
     beforeVal: string;
@@ -302,7 +302,7 @@ function ComparisonTable({ before, after }: ComparisonTableProps) {
       afterVal: String(after.retailer_count),
       afterNum: after.retailer_count,
       delta: after.retailer_count - before.retailer_count,
-      formatDelta: (n) => (n >= 0 ? `+${n}` : String(n)),
+      formatDelta: (n) => String(n),
       isMonetary: false,
       invertDelta: false,
       neutralDelta: true,

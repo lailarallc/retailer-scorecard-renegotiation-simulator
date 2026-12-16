@@ -16,7 +16,8 @@ function loadRetailers(): Retailer[] {
 // run-rate (gross_revenue is annual). The chart must say so; labelling the
 // points as plain monthly figures overstated them ~12x (audit 2026-09-23).
 describe('TrajectoryChart labelling', () => {
-  const retailer = loadRetailers()[0];
+  // Costco: profitable, so the M1 / annual ratio is well away from zero.
+  const retailer = loadRetailers().find((r) => r.retailer_id === 'costco')!;
 
   it('labels the series as annualized contribution, not monthly', () => {
     render(<TrajectoryChart retailer={retailer} overrides={{}} />);
@@ -24,14 +25,15 @@ describe('TrajectoryChart labelling', () => {
     expect(svg.getAttribute('aria-label')).toMatch(/annualized contribution/);
   });
 
-  it('prints the M1 point at the annual run-rate scale the engine returns', () => {
-    render(<TrajectoryChart retailer={retailer} overrides={{}} />);
+  it('prints the M1 point label at the annual run-rate scale', () => {
+    const { container } = render(<TrajectoryChart retailer={retailer} overrides={{}} />);
     const m1 = projectTrajectory(retailer, {}, 24)[0];
     const annual = calcTrueContribution(retailer, {});
-    expect(screen.getAllByText(formatDollars(m1)).length).toBeGreaterThan(0);
-    // Annual scale: M1 is one month of growth away from the full-year
-    // contribution at base revenue, not a twelfth of it.
-    expect(m1 / annual).toBeGreaterThan(0.9);
-    expect(m1 / annual).toBeLessThan(1.1);
+    // First point label in the SVG is the adjusted-line M1 value.
+    const m1Label = container.querySelector('text.traj-point-label');
+    expect(m1Label?.textContent).toBe(formatDollars(m1));
+    // M1 is one month of growth away from the full-year contribution at base
+    // revenue, not a twelfth of it.
+    expect(Math.abs(m1 - annual) / Math.abs(annual)).toBeLessThan(0.1);
   });
 });

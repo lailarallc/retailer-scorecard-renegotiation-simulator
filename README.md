@@ -42,7 +42,7 @@ Tests:
 
 ```bash
 cd frontend && npm test   # 91 frontend tests (Vitest)
-pytest tests/             # 28 Python tests: 16 engine, 8 client mode, 3 prod guard, 1 demo golden
+pytest tests/             # 30 Python tests: 16 engine, 10 client mode, 3 prod guard, 1 demo golden
 ```
 
 ## Tech stack
@@ -50,7 +50,7 @@ pytest tests/             # 28 Python tests: 16 engine, 8 client mode, 3 prod gu
 - React 19, TypeScript, D3 v7 (frontend SPA)
 - Python 3.13 cost-allocation engine (importable module)
 - Vite (build tooling)
-- Vitest + pytest (119 tests: 91 frontend, 28 Python)
+- Vitest + pytest (121 tests: 91 frontend, 30 Python)
 - Cloudflare Workers static assets via Wrangler (deployment, GitHub Actions on push to main)
 - ESLint, @testing-library/react, jsdom (dev tooling)
 

@@ -327,7 +327,11 @@ def project_trajectory(
     overrides: LeverOverrides,
     months: int = 24,
 ) -> list[float]:
-    """Project monthly true contribution over N months assuming growth_rate_annual.
+    """Project annualized true contribution at each of N monthly run-rates.
+
+    Each element is a full year of true contribution computed at that month's
+    revenue run-rate (``gross_revenue`` is annual and labor is an annual fixed
+    cost), not the contribution earned within that single month.
 
     Revenue grows each month at the compounded monthly rate derived from
     growth_rate_annual. Cost rates and fixed labor are held constant — the

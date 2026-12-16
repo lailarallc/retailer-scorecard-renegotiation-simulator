@@ -29,9 +29,11 @@ One row per retailer account.
 | `distributor_margin_rate` | number ≥ 0 | optional (default 0) | distributor margin, if via distributor |
 | `growth_rate_annual` | number | optional (default 0) | growth rate (trajectory only) |
 
-Rates are fractions (e.g. 0.082 = 8.2%). A rate column above 1.0 (for example
-`25` typed for 25%) is flagged out-of-range in the Data limitations section. True contribution = gross revenue minus
+Rates are fractions (e.g. 0.082 = 8.2%). True contribution = gross revenue minus
 the six attributed cost layers and distributor margin.
+
+A rate column above 1.0 (for example `25` typed for 25%) is flagged
+out-of-range in the Data limitations section; `growth_rate_annual` is not capped.
 
 ## Column mapping (`engagement.yml`)
 Map your headers under `columns:`; run:

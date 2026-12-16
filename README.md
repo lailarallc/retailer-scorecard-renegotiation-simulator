@@ -25,7 +25,7 @@ This tool turns that intuition into a negotiation position. It shows which speci
 Frontend:
 
 ```bash
-git clone https://github.com/MsShawnP/retailer-scorecard-renegotiation-simulator.git
+git clone https://github.com/lailarallc/retailer-scorecard-renegotiation-simulator.git
 cd retailer-scorecard-renegotiation-simulator/frontend
 npm install
 npm run dev
@@ -41,8 +41,8 @@ python -c "from engine.cost_model import calculate_contributions; print('ok')"
 Tests:
 
 ```bash
-cd frontend && npm test   # 87 frontend tests (Vitest)
-pytest tests/             # 16 engine tests
+cd frontend && npm test   # 91 frontend tests (Vitest)
+pytest tests/             # 28 Python tests: 16 engine, 8 client mode, 3 prod guard, 1 demo golden
 ```
 
 ## Tech stack
@@ -50,15 +50,15 @@ pytest tests/             # 16 engine tests
 - React 19, TypeScript, D3 v7 (frontend SPA)
 - Python 3.13 cost-allocation engine (importable module)
 - Vite (build tooling)
-- Vitest + pytest (103 tests: 87 frontend, 16 engine)
-- Cloudflare Pages via Wrangler (deployment)
+- Vitest + pytest (119 tests: 91 frontend, 28 Python)
+- Cloudflare Workers static assets via Wrangler (deployment, GitHub Actions on push to main)
 - ESLint, @testing-library/react, jsdom (dev tooling)
 
 ## Project structure
 
 - `frontend/` — React SPA (views, simulator, D3 visualizations)
 - `engine/` — Python cost-allocation engine (`cost_model.py`)
-- `tests/` — pytest suite for the engine
+- `tests/` — pytest suites for the engine, client mode, prod guard and demo golden
 - `scripts/` — data pipeline scripts
 
 ## Data contract

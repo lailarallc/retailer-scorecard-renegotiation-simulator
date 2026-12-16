@@ -182,6 +182,52 @@ Each entry:
 
 ---
 
+### 2026-12-16 — Trajectory points are labelled annualized run-rate, not rescaled to monthly
+- **Why:** project_trajectory / projectTrajectory return a full year of
+  contribution at each month's revenue run-rate. The chart read as monthly
+  figures ~12x too large (audit 2026-09-23). Two fixes were possible:
+  relabel (numbers unchanged) or divide by 12 (changes the live figures, the
+  Python API Q1 imports, and the fixtures). Relabelling is the smaller,
+  reversible change and moves no figure; the monthly rescale is logged under
+  Needs you in HANDOFF.
+- **Scope:** every surface that names the trajectory series: the h3 and
+  caption in SimulatorView.tsx, the TrajectoryChart aria-label, the README
+  feature bullet, the project_trajectory docstring and the projectTrajectory
+  comment.
+- **Do not:** describe a trajectory point as a month's contribution on any of
+  those five surfaces (or a new one) unless the engine output is rescaled in
+  both engines and the fixtures in the same commit.
+
+### 2026-12-16 — Client-mode rate columns carry maximum=1.0 (warning, not block)
+- **Why:** a rate typed as a whole percent (25 for 0.25) passed preflight and
+  inflated that cost layer 100x. lailara_engagement v0.2.2 supports
+  `maximum`, but range findings are warnings, so the run still completes and
+  the finding appears under Data limitations. Blocking would need an
+  error-severity range option in engagement-template; not built here.
+- **Scope:** the nine columns in `_RATE_FIELDS` in client_mode.py (cogs,
+  deductions, trade spend, cost of capital, returns, freight differential,
+  pallet surcharge, MOQ penalty, distributor margin). growth_rate_annual is
+  deliberately uncapped. A new rate column added to `_FIELDS` must also be
+  added to `_RATE_FIELDS`.
+
+### 2026-12-16 — CI runs every test suite; deploy runs Vitest first
+- **Why:** before this, CI ran only the demo golden and client-mode suites,
+  and deploy shipped whatever built. tests.yml runs `pytest tests` (client
+  mode skips without the lib), validate_calculations.py, ESLint and Vitest.
+  deploy.yml runs Vitest before the build. A separate workflow cannot gate
+  deploy without `workflow_run`, so the Vitest step is duplicated in deploy.
+- **Scope:** .github/workflows/tests.yml, deploy.yml.
+
+### 2026-12-16 — client-mode.yml copy fixed here; source fix belongs in engagement-template
+- **Why:** the comment said v0.2.1 while the install pins v0.2.2, and the
+  empty-token hint told the reader to set a repo-level secret, which fleet
+  doctrine forbids. The install URL (MsShawnP/lailara-engagement) was left
+  as is: GitHub redirects transferred repos, and changing it is not needed
+  to fix the hint.
+- **Scope:** this repo's copy only; engagement-template carries the template.
+
+---
+
 ## Output Formats
 
 [Decisions about deliverable formats, structure, organization]

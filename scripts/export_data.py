@@ -36,6 +36,19 @@ from engine.types import RetailerInput
 
 import prod_guard  # vendored in scripts/; refuses a fly tunnel to production
 
+
+def _load_dotenv(path=Path(__file__).resolve().parent.parent / ".env"):
+    """Load the repo's gitignored .env; variables already set (CI, Fly) win."""
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            key, sep, val = line.strip().partition("=")
+            if sep and key and not key.startswith("#"):
+                os.environ.setdefault(key.strip(), val.strip().strip("'\""))
+
+
+_load_dotenv()
+
+
 try:
     import psycopg2
     import psycopg2.extras

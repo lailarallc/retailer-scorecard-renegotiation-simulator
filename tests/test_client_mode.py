@@ -104,3 +104,33 @@ def test_header_mapping(tmp_path):
     res = client_mode.run(str(cfg), str(inp), str(tmp_path / "out"))
     assert res["status"] == "ok"
     assert res["n_retailers"] == 2
+
+
+def test_rate_entered_as_whole_percent_is_flagged(tmp_path):
+    """A deductions_rate of 25 (meant as 25%) inflates that layer 100x. The
+    preflight must flag it as out-of-range so it shows in Data limitations."""
+    text = LEDGER.replace("1000000,0.65,0.25,", "1000000,0.65,25,", 1)
+    inp = _write(tmp_path, text=text)
+    res = client_mode.run(str(_cfg(tmp_path)), str(inp), str(tmp_path / "out"))
+    assert res["status"] == "ok" and res["n_warnings"] >= 1
+    html = Path(res["report"]).read_text(encoding="utf-8")
+    assert "deductions_rate" in html and "outside the allowed range" in html
+
+
+def test_in_range_rates_raise_no_range_warning(tmp_path):
+    inp = _write(tmp_path)
+    res = client_mode.run(str(_cfg(tmp_path)), str(inp), str(tmp_path / "out"))
+    assert res["n_warnings"] == 0
+
+
+def test_rate_of_exactly_one_is_not_flagged(tmp_path):
+    text = LEDGER.replace("1000000,0.65,0.25,", "1000000,0.65,1.0,", 1)
+    res = client_mode.run(str(_cfg(tmp_path)), str(_write(tmp_path, text=text)), str(tmp_path / "out"))
+    assert res["status"] == "ok" and res["n_warnings"] == 0
+
+
+def test_growth_rate_above_one_is_not_capped(tmp_path):
+    header, *body = LEDGER.splitlines()
+    text = "\n".join([header + ",growth_rate_annual"] + [row + ",1.5" for row in body]) + "\n"
+    res = client_mode.run(str(_cfg(tmp_path)), str(_write(tmp_path, text=text)), str(tmp_path / "out"))
+    assert res["status"] == "ok" and res["n_warnings"] == 0

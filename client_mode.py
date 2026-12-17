@@ -64,6 +64,16 @@ _FIELDS = [
 ]
 
 
+# Columns that are fractions of revenue (or an annual rate). A value above 1.0
+# is almost always a percent typed as a whole number (25 for 0.25), which
+# would inflate that cost layer 100x; preflight flags it as out-of-range.
+_RATE_FIELDS = {
+    "cogs_rate", "deductions_rate", "trade_spend_rate", "cost_of_capital",
+    "returns_rate", "freight_differential_rate", "pallet_surcharge_rate",
+    "moq_penalty_rate", "distributor_margin_rate",
+}
+
+
 def _spec() -> PreflightSpec:
     cols = []
     for name, dtype, req, _ in _FIELDS:
@@ -71,6 +81,7 @@ def _spec() -> PreflightSpec:
                                allow_blank=not req,
                                unique=(name == "retailer_id"),
                                not_negative=(dtype in ("number", "integer") and name != "growth_rate_annual"),
+                               maximum=(1.0 if name in _RATE_FIELDS else None),
                                spec_ref="INPUT-SPEC §Retailers"))
     return PreflightSpec(tool=TOOL, version=TOOL_VERSION, columns=cols)
 

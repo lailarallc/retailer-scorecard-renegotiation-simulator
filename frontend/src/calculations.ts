@@ -140,7 +140,9 @@ export function findBreakEvenValue(
   return result;
 }
 
-// Project monthly true_contribution over N months, applying growth_rate_annual
+// Project annualized true_contribution at each of N monthly revenue run-rates,
+// applying growth_rate_annual. Each element is a full year of contribution at
+// that month's run-rate, not one month's contribution.
 export function projectTrajectory(
   r: Retailer,
   overrides: LeverOverrides,

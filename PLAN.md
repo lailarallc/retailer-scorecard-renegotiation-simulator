@@ -91,6 +91,34 @@ deferred to a polish phase.
 
 ---
 
+## Active arc: Improvement pass 2026-12-16
+
+**Goal:** Improvement pass: fix the trajectory labelling, test the untested suites in CI, bound client-mode rate inputs, refresh stale docs.
+
+**Why this arc, why now:** Project improvement review on 2026-12-16 (batch /improve, no owner interview). Owner concerns taken from the 2026-09-23 audit: trajectory labels read ~12x too large; CI never ran Vitest or the engine tests and deploy was ungated; client mode accepted 25 for 0.25; README and HANDOFF stale.
+
+**Tasks:**
+- [x] Relabel the trajectory as annualized run-rate contribution on every surface (0fe3792)
+- [x] Flag client-mode rate columns above 1.0 (c153a13)
+- [x] Add tests.yml (pytest tree, validate_calculations, ESLint, Vitest); Vitest gate in deploy.yml (6e3f2a9, fb0b619)
+- [x] Fix client-mode.yml stale version comment and per-repo secret hint (2c6ebbd)
+- [x] README: test counts, Workers deploy, clone URL (fb9d0a9, d4fdac3)
+- [x] ce-code-review fixes: tighter TrajectoryChart test, rate boundary tests, INPUT-SPEC paragraph (6a4c4a4, 90cd77e, eff7864)
+
+**Out of scope:**
+- Rescaling trajectory values to true monthly figures (moves live figures and the Q1 engine API; owner call).
+- Blocking, rather than warning, on out-of-range rates (needs an error-severity option in engagement-template).
+- npm audit: 28 dev-only advisories (0 in production deps); fixing means upgrading packages, which this batch does not do.
+- README "Python 3.13" vs CI 3.12 (pre-existing; both work).
+- CLAUDE.md "Stack is TBD" section is stale (stack is React/Vite/TS/D3 + Python engine); left for the owner since CLAUDE.md edits were not in this pass.
+
+**Definition of done:**
+- No surface in the diff calls a trajectory point a month's contribution; TrajectoryChart.test.tsx passes.
+- A deductions_rate of 25 produces an out-of-range finding in the scorecard; 1.0 and growth 1.5 do not.
+- tests.yml runs the full pytest tree, validate_calculations.py, ESLint and Vitest; all pass locally (30 pytest, 91 Vitest).
+
+---
+
 ## Arc history
 
 When an arc completes, archive its goal, completion date, and outcome
@@ -134,3 +162,11 @@ check again.
 - **Top concerns:** The live 24-month trajectory chart labels points M1–M24 but each point is an annualized contribution (projectTrajectory / project_trajectory scale annual revenue), so the "monthly" figures read ~12x too large. CI never runs the 87 Vitest tests or the engine unit tests and deploy is not gated on tests; client mode accepts rate columns with no upper bound (25 instead of 0.25 passes preflight). README, HANDOFF (last entry 2026-06-25) and this file's review date are stale. Automated /security-review, /ce:review and data-science-reviewer replaced by a manual pass.
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (batch /improve; due 2026-12-22; first full pass since 2026-06-04)
+- **What was reviewed:** workflow files, code, tests, CI workflows, dependencies (npm audit), README, secrets (gitleaks history + tree), ce-code-review (6 reviewers), manual security and data review
+- **What was fixed:** trajectory relabelled as annualized run-rate; client-mode rate columns capped at 1.0 (warning); new tests.yml + Vitest gate in deploy; client-mode.yml stale comment and secret hint; README counts/stack/clone URL; review-driven test tightening; INPUT-SPEC note
+- **Deferred:** monthly rescale of trajectory (owner); blocking on out-of-range rates (engagement-template); dev-dependency advisories; CLAUDE.md stack section
+- **Next review:** 2027-01-13
+

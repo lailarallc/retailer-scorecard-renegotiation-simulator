@@ -217,3 +217,20 @@ before building.
 **Next:** Project is exec-ready. Run /improve when due (2026-07-04), or move to next project.
 
 ---
+
+## 2026-12-16 — /improve batch pass (branch claude/improve-2026-12-16)
+
+**Where:** worktree C:/Users/mssha/projects/published/retailer-scorecard-renegotiation-simulator-improve-2026-12-16, branch `claude/improve-2026-12-16` from origin/main 7ededc6. Local commits only; not pushed, not merged, not deployed.
+
+**Did:** relabelled the 24-month trajectory as annualized run-rate contribution (numbers unchanged); capped nine client-mode rate columns at 1.0 (out-of-range warning); added tests.yml (pytest tree, validate_calculations, ESLint, Vitest) and a Vitest step before the deploy build; fixed client-mode.yml stale version comment and per-repo secret hint; refreshed README; ran ce-code-review (6 reviewers) and applied 4 fixes from it.
+
+**State:** 30 pytest + 91 Vitest pass; ESLint, tsc, vite build, canonical drift gate, engagement guard and validate_calculations all clean. gitleaks: no leaks in history or tree.
+
+**Needs you:**
+1. Merge `claude/improve-2026-12-16`. It deploys on push (frontend + deploy.yml change), and the trajectory heading/caption on the live site change. Recommendation: merge.
+2. Trajectory values: keep annualized run-rate (current, relabelled) or rescale to true monthly figures (÷12 in both engines + fixtures; moves live figures and the Q1 API). Recommendation: keep annualized.
+3. engagement-template: carry the client-mode.yml fixes (v0.2.2 comment, org-secret hint) at source; its install URL still names MsShawnP/lailara-engagement. Recommendation: fix in the engagement-template /improve pass.
+4. The 2026-06-03 HANDOFF entry records a truncated Cloudflare token prefix and says the token "needs rotation". Confirm it was rotated (fleet token rotation is recorded complete). Recommendation: confirm, no change here.
+
+**Next:** owner merges; next /improve 2027-01-13. Shared checkout `main` sits at c2e13cb, 3 commits behind origin/main; left untouched.
+

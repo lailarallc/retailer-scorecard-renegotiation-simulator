@@ -30,6 +30,18 @@ failed and may have its own entry below]
 
 ## Entries
 
+### 2026-12-16 — Trajectory chart shipped with monthly-looking labels on annualized values
+
+**Attempted:** U6 built the 24-month trajectory chart with M1..M24 points and the heading "24-month contribution trajectory".
+
+**Why it didn't work:** each point is a full year of contribution at that month's run-rate, so a visitor reads the figures as monthly and ~12x too large. Flagged by the 2026-09-23 audit; it sat unfixed for three months because that pass was audit-only.
+
+**What we tried instead:** relabelled the heading, caption, aria-label, README bullet and both engine docstrings (2026-12-16). Numbers unchanged. TrajectoryChart.test.tsx pins the label.
+
+**Status:** Fixed on branch claude/improve-2026-12-16; not deployed until merged.
+
+**Tags:** trajectory, labelling, annualized, chart-data-alignment
+
 ### 2026-06-03 — Subagent Bash cp syntax created garbled directory artifacts on Windows
 
 **Attempted:** Subagent used `cp "source" "dest"` (Bash syntax) to copy woff2 font files into `frontend/public/fonts/` while running on a Windows PowerShell host.

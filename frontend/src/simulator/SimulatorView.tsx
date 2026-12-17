@@ -169,9 +169,11 @@ export default function SimulatorView({
 
       {/* ── Trajectory chart ──────────────────────────────────────────────── */}
       <div className="trajectory-section">
-        <h3 className="trajectory-heading">24-month contribution trajectory</h3>
+        <h3 className="trajectory-heading">24-month projection: annualized contribution</h3>
         <p className="trajectory-sub">
-          Baseline (dashed) vs adjusted terms. Based on{' '}
+          Each point is a full year of contribution at that month&apos;s revenue
+          run-rate, not one month&apos;s contribution. Baseline (dashed) vs
+          adjusted terms. Based on{' '}
           {formatPercent(retailer.growth_rate_annual)} annual growth rate.
         </p>
         <TrajectoryChart retailer={retailer} overrides={overrides} />
@@ -326,7 +328,7 @@ const WIDTH = 600;
 const HEIGHT = 200;
 const MARGIN = { top: 16, right: 80, bottom: 32, left: 80 };
 
-function TrajectoryChart({
+export function TrajectoryChart({
   retailer,
   overrides,
 }: {
@@ -387,7 +389,7 @@ function TrajectoryChart({
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         className="trajectory-svg"
         role="img"
-        aria-label="24-month contribution trajectory"
+        aria-label="24-month projection of annualized contribution at each month's revenue run-rate"
       >
         {/* Gridlines */}
         {yTicks.map((tick) => (

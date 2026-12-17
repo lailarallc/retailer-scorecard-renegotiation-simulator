@@ -11,7 +11,7 @@ Attributes six cost layers to each retailer account — deductions, trade spend,
 - **Animated ranking flip** — gross revenue ranking inverts when true contribution is applied. The crown-jewel account by revenue ranks last after cost attribution.
 - **Renegotiation simulator** — five levers (trade spend rate, deductions rate, payment terms, swell/returns rate, logistics variance) with negotiability tags and realistic ranges. Adjustments reshuffle rankings live. Labor overhead is shown but held fixed — it is an internal operational cost, not a buyer-negotiable term.
 - **Walk-away toggle** — removes a retailer and models redeployment math: how much volume other accounts can absorb, with capacity constraint sliders the CEO can adjust per retailer.
-- **24-month trajectory projection** — projects each account's contribution forward at its growth rate. An unprofitable account's loss persists month after month as a standing drag; because the loss here is dominated by fixed labor, it holds roughly steady rather than compounding sharply.
+- **24-month trajectory projection** — projects each account's annualized contribution forward at its growth rate; each point is a full year of contribution at that month's revenue run-rate. An unprofitable account's loss persists month after month as a standing drag; because the loss here is dominated by fixed labor, it holds roughly steady rather than compounding sharply.
 - **Methodology panel** — transparent, auditable breakdown of all six cost layers with formulas and assumptions visible.
 
 ## Why it matters
@@ -25,7 +25,7 @@ This tool turns that intuition into a negotiation position. It shows which speci
 Frontend:
 
 ```bash
-git clone https://github.com/MsShawnP/retailer-scorecard-renegotiation-simulator.git
+git clone https://github.com/lailarallc/retailer-scorecard-renegotiation-simulator.git
 cd retailer-scorecard-renegotiation-simulator/frontend
 npm install
 npm run dev
@@ -41,8 +41,8 @@ python -c "from engine.cost_model import calculate_contributions; print('ok')"
 Tests:
 
 ```bash
-cd frontend && npm test   # 87 frontend tests (Vitest)
-pytest tests/             # 16 engine tests
+cd frontend && npm test   # 91 frontend tests (Vitest)
+pytest tests/             # 30 Python tests: 16 engine, 10 client mode, 3 prod guard, 1 demo golden
 ```
 
 ## Tech stack
@@ -50,15 +50,15 @@ pytest tests/             # 16 engine tests
 - React 19, TypeScript, D3 v7 (frontend SPA)
 - Python 3.13 cost-allocation engine (importable module)
 - Vite (build tooling)
-- Vitest + pytest (103 tests: 87 frontend, 16 engine)
-- Cloudflare Pages via Wrangler (deployment)
+- Vitest + pytest (121 tests: 91 frontend, 30 Python)
+- Cloudflare Workers static assets via Wrangler (deployment, GitHub Actions on push to main)
 - ESLint, @testing-library/react, jsdom (dev tooling)
 
 ## Project structure
 
 - `frontend/` — React SPA (views, simulator, D3 visualizations)
 - `engine/` — Python cost-allocation engine (`cost_model.py`)
-- `tests/` — pytest suite for the engine
+- `tests/` — pytest suites for the engine, client mode, prod guard and demo golden
 - `scripts/` — data pipeline scripts
 
 ## Data contract

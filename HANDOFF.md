@@ -234,3 +234,15 @@ before building.
 
 **Next:** owner merges; next /improve 2027-01-13. Shared checkout `main` sits at c2e13cb, 3 commits behind origin/main; left untouched.
 
+
+## 2026-12-17 19:10
+
+**What changed:** `scripts/export_data.py` now load secrets from this repo's gitignored `.env` (PR #9).
+
+**Why:** Secrets come from the repo's own `.env`, never from Windows variables (global CLAUDE.md, 2026-12-17). CI and live apps keep their own secrets.
+
+**State:** The cinderhaven-db superuser password was rotated today and this repo's `.env` holds the new one; one script was proven to connect from `.env` alone.
+
+**Next:** Nothing open from this change.
+
+---

@@ -18,7 +18,7 @@ Output: frontend/public/json/retailers.json
 Run from project root:
     python scripts/export_data.py
 
-With live Postgres (flyctl proxy must be running on localhost:5432):
+With live Postgres (DATABASE_URL in .env; flyctl proxy must be running on its port):
     flyctl proxy 5432 -a cinderhaven-data-platform &
     ALLOW_PROD_DB=1 python scripts/export_data.py
 """
@@ -386,23 +386,12 @@ def compute_contributions(retailers):
 def _pg_connect():
     if not _HAS_PG:
         return None
-    dsn = os.environ.get("DATABASE_URL")
-    if dsn:
-        prod_guard.check(dsn)  # outside the try: a refusal must not fall back to snapshot
-        try:
-            return psycopg2.connect(dsn)
-        except Exception as e:
-            print(f'Postgres connection failed: {e}', file=sys.stderr)
-            return None
-    pw = os.environ.get("POSTGRES_PASSWORD")
-    if not pw:
+    dsn = os.environ.get("DATABASE_URL")  # the only credential read: this repo never connects as postgres
+    if not dsn:
         return None
-    prod_guard.check(host="localhost", port=5432)
+    prod_guard.check(dsn)  # outside the try: a refusal must not fall back to snapshot
     try:
-        return psycopg2.connect(
-            host="localhost", port=5432, dbname="cinderhaven",
-            user="postgres", password=pw,
-        )
+        return psycopg2.connect(dsn)
     except Exception as e:
         print(f'Postgres connection failed: {e}', file=sys.stderr)
         return None

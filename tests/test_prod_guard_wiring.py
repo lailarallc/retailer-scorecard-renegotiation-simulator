@@ -1,7 +1,7 @@
 """The prod guard sits in front of the Postgres read in scripts/export_data.py.
 
-`_pg_connect()` reads DATABASE_URL, else localhost:5432 -- a `fly proxy` tunnel
-to production when one is open. These tests fake a flyctl listener and assert
+`_pg_connect()` reads DATABASE_URL only. Its port can be a `fly proxy` tunnel to
+production when one is open. These tests fake a flyctl listener and assert
 nothing connects, and that the refusal is raised rather than swallowed by the
 fall-back-to-snapshot path.
 """
@@ -35,10 +35,10 @@ def test_database_url_refuses_fly_tunnel(fly_tunnel, monkeypatch):
         export_data._pg_connect()
 
 
-def test_localhost_default_refuses_fly_tunnel(fly_tunnel, monkeypatch):
+def test_a_password_alone_never_connects_as_postgres(fly_tunnel, monkeypatch):
+    monkeypatch.setenv("ALLOW_PROD_DB", "1")
     monkeypatch.setenv("POSTGRES_PASSWORD", "not-a-real-password")
-    with pytest.raises(prod_guard.ProdDatabaseError):
-        export_data._pg_connect()
+    assert export_data._pg_connect() is None
 
 
 def test_refusal_does_not_fall_back_to_snapshot(fly_tunnel, monkeypatch):

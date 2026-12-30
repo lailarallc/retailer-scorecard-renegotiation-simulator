@@ -43,7 +43,9 @@ export default function EntryView({ onExplore, onMethodology }: Props) {
           Built on synthetic Cinderhaven data: a ~$25M specialty food brand, of
           which $17.2M is the retail portfolio modeled here across 6 retail
           relationships. All cost-layer rates calibrated against CPG industry
-          benchmarks for specialty food brands at that scale.
+          benchmarks for specialty food brands at that scale. Gross revenue is
+          counted from the records. Contribution after the cost layers is
+          estimated from those rates.
         </p>
       </div>
     </div>
